@@ -337,6 +337,57 @@ html.narrow .task .lv{width:40px;height:40px}
 .toast{background:var(--ink);color:#fff;border-radius:16px;padding:13px 16px;font-size:14.5px;font-weight:700;display:flex;gap:12px;align-items:center;box-shadow:0 18px 40px -16px rgba(0,0,0,.5);animation:pop .35s var(--spring);pointer-events:auto}
 .toast span{flex:1}
 
+/* focus timer, nudge, weekly board */
+.task-btns{display:flex;gap:6px;align-items:center}
+.fbtn{--b:var(--line);width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--card);border:2px solid var(--b);box-shadow:0 4px 0 var(--b);color:var(--peacock);transition:transform .1s,box-shadow .1s}
+.fbtn:active{transform:translateY(4px);box-shadow:none}
+.focus-pill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav-h) + 14px + env(safe-area-inset-bottom));z-index:45;display:flex;align-items:center;gap:10px;background:var(--navy);color:#F3F1EC;border-radius:20px;padding:8px 8px 8px 16px;box-shadow:0 5px 0 #0F151C,0 18px 40px -16px rgba(0,0,0,.5);width:min(420px,calc(100vw - 24px));animation:pop .4s var(--spring)}
+.fp-dot{width:10px;height:10px;border-radius:50%;background:var(--faint);flex:none}
+.focus-pill.on .fp-dot{background:var(--marigold);animation:pulse 2s infinite}
+.fp-txt{flex:1;min-width:0}
+.fp-txt b{display:block;font:900 20px/1.1 var(--display);font-variant-numeric:tabular-nums}
+.fp-txt small{display:block;font-size:12px;color:#A9B4C2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.focus-pill button{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.1);color:#fff}
+.focus-pill button.fin{background:var(--neem);box-shadow:0 3px 0 var(--neem-d)}
+.nudge{background:linear-gradient(160deg,var(--card) 40%,var(--peacock-l))}
+.nudge-top{display:flex;gap:12px;align-items:flex-start}
+.nudge-top p{font-size:15px;font-weight:700;line-height:1.45}
+.nudge-ic{width:42px;height:42px;border-radius:14px;background:var(--marigold-l);color:var(--marigold-d);display:grid;place-items:center;flex:none}
+.nudge-bot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:12px}
+.nudge-h{display:block;font:900 26px/1 var(--display);color:var(--peacock)}
+.nudge-bot small{color:var(--muted);font-weight:700;font-size:12.5px}
+.week-card{background:linear-gradient(150deg,var(--navy) 0%,#22384B 70%,var(--peacock) 140%);color:#F3F1EC;border-radius:24px;padding:20px;box-shadow:0 5px 0 #0F151C;display:flex;flex-direction:column;gap:16px}
+.wk-top{display:flex;justify-content:space-between;align-items:center}
+.wk-top small{color:#A9B4C2;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.wk-top b{display:block;font:900 clamp(40px,12vw,56px)/1 var(--display)}
+.wk-top .gaju{width:86px}
+.wk-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:120px;align-items:end}
+.wk-col{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.wk-col i{display:block;width:100%;max-width:34px;border-radius:9px 9px 4px 4px;background:rgba(255,255,255,.18);transition:height .8s var(--spring)}
+.wk-col.today i{background:var(--marigold)}
+.wk-col span{font-size:12px;font-weight:800;color:#A9B4C2}
+.wk-col.today span{color:#fff}
+.wk-run{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border-radius:16px;padding:10px 10px 10px 14px;font-weight:700}
+.wk-run span{flex:1}
+.wk-manual{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:#A9B4C2;font-weight:700}
+.wk-manual span{flex:1;min-width:140px}
+.wk-manual button{min-height:36px;padding:0 12px;border-radius:11px;background:rgba(255,255,255,.1);color:#fff;font-weight:800;font-size:13px}
+.lb{list-style:none;margin:0;padding:0}
+.lb li{display:flex;align-items:center;gap:12px;padding:11px 8px;border-top:2px solid var(--surface);border-radius:12px}
+.lb li:first-child{border-top:0}
+.lb li.me{background:var(--peacock-l);border-color:transparent}
+.lb b{display:block;font-weight:800;line-height:1.25}
+.lb small{color:var(--muted);font-weight:700;font-size:12.5px}
+.rk{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-weight:900;background:var(--surface);color:var(--muted);flex:none}
+.rk1{background:var(--marigold);color:#fff}.rk2{background:#B7C3CE;color:#fff}.rk3{background:#D9A47A;color:#fff}
+.lb-h{font:900 16px var(--display);color:var(--peacock);white-space:nowrap}
+.lb-empty{padding:18px 8px;color:var(--muted);font-weight:700;text-align:center}
+.join{margin-top:12px;padding:14px;border-radius:16px;background:var(--surface)}
+.join p{font-size:14px;color:var(--muted);font-weight:700;margin-bottom:10px}
+html.narrow .bottomnav button span{font-size:11px}
+.lb-head{flex-wrap:wrap}.lb-head h2{white-space:nowrap}
+html.narrow .task-btns{flex-direction:column;gap:8px}
+html.narrow .task .fbtn,html.narrow .task .go{width:44px;height:40px;min-height:40px}
 /* celebration burst */
 .burst{position:fixed;pointer-events:none;z-index:95}
 .burst i{position:absolute;width:8px;height:8px;border-radius:3px;animation:fly .8s var(--ease) forwards}
@@ -401,6 +452,11 @@ html.narrow .home-grid{grid-template-columns:1fr}
   <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+  <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></symbol>
   <symbol id="i-out" viewBox="0 0 24 24"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l5-5-5-5M15 12H3"/></symbol>
 </svg>
 
@@ -417,6 +473,11 @@ const FIREBASE_CONFIG = {
   messagingSenderId: '629860462743',
   appId: '1:629860462743:web:033de2d847fecd35cc39d2'
 };
+
+/* Supabase project for synced plans and the weekly leaderboard. The publishable key is
+   meant for browsers; row-level security decides what each request may read or write. */
+const SUPABASE_URL = 'https://drhglovbhmkgojhuwiyh.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_FistVHrHty6ug1CbCXy2vA_R33oAyQ6';
 
 /* ================= Gaju, the mascot ================= */
 function gajuSVG(opts = {}){
@@ -512,40 +573,145 @@ let S = null;
 function read(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } }
 function write(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){ toast('Could not save on this device'); } }
 const userKey = () => `gaju.user.${session.uid}`;
-function freshUser(){ return {v:1, setup:false, name:session?.name || '', board:null, picks:[], goal:{board:90, college:'', need:75}, hours:6, buffer:5, remind:{on:false, time:'07:00'}, notified:{}, exams:[], events:[], subjects:[], log:{}, view:'home', sel:null}; }
+function freshUser(){ return {v:1, setup:false, name:session?.name || '', board:null, picks:[], goal:{board:90, college:'', need:75}, hours:6, buffer:5, remind:{on:false, time:'07:00'}, notified:{}, study:{}, timer:null, joined:false, savedAt:0, exams:[], events:[], subjects:[], log:{}, view:'home', sel:null}; }
 function loadUser(){ S = Object.assign(freshUser(), read(userKey()) || {}); }
-function save(){ if (session && S) write(userKey(), S); }
+function save(){ if (session && S){ S.savedAt = Date.now(); write(userKey(), S); queuePush(); } }
 
 /* ================= auth ================= */
+const loadScript = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
 let fb = null;
 async function loadFirebase(){
-  if (!FIREBASE_CONFIG) return null;
   if (fb) return fb;
-  const load = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
-  await load('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
-  await load('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js');
+  await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
+  await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js');
   firebase.initializeApp(FIREBASE_CONFIG); fb = firebase.auth(); return fb;
 }
+const fbUser = () => fb?.currentUser || null;
+const nameFromEmail = email => { const g = email.split('@')[0].split(/[._\d]/)[0]; return g ? g[0].toUpperCase() + g.slice(1) : ''; };
+let carryPlan = null;
 async function signInGoogle(){
   try {
     const auth = await loadFirebase();
-    if (!auth){ toast('Google sign-in is not connected yet. Use your email for now.'); $('#email')?.focus(); return; }
     const res = await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
     const u = res.user;
-    startSession({uid:'g_' + u.uid, name:(u.displayName || '').split(' ')[0], email:u.email, photo:u.photoURL, provider:'google'});
-  } catch(err){ toast('Sign-in was cancelled or blocked. Try again.'); }
+    startSession({uid:'f_' + u.uid, fuid:u.uid, name:(u.displayName || '').split(' ')[0], email:u.email, photo:u.photoURL, provider:'google'});
+  } catch(err){ toast(err && err.code === 'auth/popup-closed-by-user' ? 'Sign-in was closed before it finished' : 'Google sign-in did not work here. Try email instead.'); }
 }
-function signInEmail(email){
-  const id = 'e_' + email.toLowerCase().replace(/[^a-z0-9]/g, '_');
-  const guess = email.split('@')[0].split(/[._\d]/)[0];
-  startSession({uid:id, name:guess ? guess[0].toUpperCase() + guess.slice(1) : '', email, provider:'email'});
+const LINK_KEY = 'gaju.emailLink';
+let linkSentTo = null, linkNeedsEmail = false;
+async function sendEmailLink(email){
+  try {
+    const auth = await loadFirebase();
+    await auth.sendSignInLinkToEmail(email, {url:location.origin + location.pathname, handleCodeInApp:true});
+    localStorage.setItem(LINK_KEY, email); linkSentTo = email; route();
+  } catch(err){ toast('Could not send the sign-in email. Try Google, or use Gaju without an account.'); }
 }
+async function finishEmailLink(email){
+  const auth = await loadFirebase();
+  try {
+    const res = await auth.signInWithEmailLink(email, location.href);
+    localStorage.removeItem(LINK_KEY); linkNeedsEmail = false;
+    history.replaceState(null, '', location.pathname);
+    startSession({uid:'f_' + res.user.uid, fuid:res.user.uid, name:nameFromEmail(email), email, provider:'email'});
+  } catch(err){ history.replaceState(null, '', location.pathname); linkNeedsEmail = false; toast('That sign-in link has expired or was already used. Ask for a new one.'); route(); }
+}
+function useWithoutAccount(){ startSession({uid:'local_' + uid(), name:'', provider:'guest'}); }
 function startSession(s){
+  const carry = carryPlan; carryPlan = null;
   session = s; write(SKEY, s); loadUser();
+  if (carry && !S.setup){ S = Object.assign(freshUser(), carry); }
   if (!S.name && s.name) S.name = s.name;
-  save(); route();
+  synced = false; write(userKey(), S); route();
+  if (s.fuid) pullPlan();
 }
-function signOut(){ if (fb) fb.signOut(); localStorage.removeItem(SKEY); session = null; S = null; route(); }
+function signOut(){ if (fb) fb.signOut(); localStorage.removeItem(SKEY); session = null; S = null; synced = false; LB = {rows:null, at:0}; route(); }
+function upgradeAccount(){ carryPlan = JSON.parse(JSON.stringify(S)); localStorage.removeItem(SKEY); session = null; S = null; route(); }
+
+/* ================= Supabase: synced plans and the weekly board ================= */
+let sb = null, synced = false, pushT = null, syncState = 'local';
+async function loadSupabase(){
+  if (sb) return sb;
+  await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js');
+  sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {accessToken: async () => fbUser() ? await fbUser().getIdToken() : null});
+  return sb;
+}
+function queuePush(){ if (!session?.fuid || !synced) return; clearTimeout(pushT); pushT = setTimeout(pushNow, 1500); }
+async function pushNow(){
+  try {
+    if (!fbUser()) return;
+    const c = await loadSupabase();
+    const {error} = await c.from('plans').upsert({user_id:session.fuid, data:S, updated_at:new Date().toISOString()});
+    if (error) throw error;
+    if (S.joined) await pushBoard();
+    syncState = 'ok';
+  } catch(e){ syncState = 'off'; }
+}
+async function pullPlan(){
+  try {
+    await loadFirebase();
+    if (!fbUser()) await new Promise(ok => { const off = fb.onAuthStateChanged(() => { off(); ok(); }); });
+    if (!fbUser()){ syncState = 'off'; return; }
+    const c = await loadSupabase();
+    const {data, error} = await c.from('plans').select('data').eq('user_id', session.fuid).maybeSingle();
+    if (error) throw error;
+    const remote = data && data.data;
+    if (remote && remote.setup && (!S.setup || (remote.savedAt || 0) > (S.savedAt || 0))){
+      S = Object.assign(freshUser(), remote); write(userKey(), S); setupStep = 0; route(); toast('Your plan is synced from your account');
+    }
+    synced = true; syncState = 'ok'; queuePush();
+  } catch(e){ syncState = 'off'; }
+}
+const weekStart = () => { const t = today(); return addDays(t, -((new Date(Date.parse(t)).getUTCDay() + 6) % 7)); };
+const weekDays = () => Array.from({length:7}, (_, i) => addDays(weekStart(), i));
+const weekMinutes = () => weekDays().reduce((a, d) => a + (S.study[d] || 0), 0);
+const fmtH = m => m < 60 ? `${m} min` : `${(m / 60).toFixed(m % 60 ? 1 : 0)} h`;
+const goalLabel = () => (S.goal.college || `${S.goal.board}% in boards`).slice(0, 40);
+async function pushBoard(){
+  if (!fbUser()) return;
+  const c = await loadSupabase();
+  const {error} = await c.from('leaderboard').upsert({user_id:session.fuid, goal_label:goalLabel(), board:S.board, week_start:weekStart(), week_minutes:Math.min(10080, weekMinutes()), streak:streak(), strength:overall().strength, points:S.subjects.reduce((a, s) => a + s.chapters.reduce((b, c2) => b + c2.level, 0), 0), updated_at:new Date().toISOString()});
+  if (error) throw error;
+}
+let LB = {rows:null, at:0, err:false, loading:false};
+async function fetchBoard(force){
+  if (LB.loading || (!force && LB.rows && Date.now() - LB.at < 120e3)) return;
+  LB.loading = true;
+  try {
+    const c = await loadSupabase();
+    const {data, error} = await c.from('leaderboard').select('user_id,goal_label,board,week_minutes,streak').eq('week_start', weekStart()).gt('week_minutes', 0).order('week_minutes', {ascending:false}).limit(30);
+    if (error) throw error;
+    LB = {rows:data || [], at:Date.now(), err:false, loading:false};
+  } catch(e){ LB = {rows:LB.rows || [], at:Date.now(), err:true, loading:false}; }
+  if (S && S.setup && (S.view === 'ranks' || S.view === 'home') && !document.querySelector('.sheet')) renderApp();
+}
+
+/* ================= focus timer ================= */
+const timerMs = () => { const t = S?.timer; return t ? t.acc + (t.running ? Date.now() - t.start : 0) : 0; };
+function startFocus(label, sid, cid){
+  if (S.timer){ toast('A focus session is already running'); return; }
+  S.timer = {start:Date.now(), acc:0, running:true, label:label || 'Focus session', sid, cid}; save(); renderApp();
+  gajuSay('Timer on. Phone face down, I will keep count.');
+}
+function toggleFocus(){ const t = S.timer; if (!t) return; if (t.running){ t.acc = timerMs(); t.running = false; } else { t.start = Date.now(); t.running = true; } save(); renderApp(); }
+function finishFocus(){
+  const t = S.timer; if (!t) return;
+  const min = Math.min(240, Math.round(timerMs() / 6e4)); S.timer = null;
+  if (min >= 1){ const d = today(); S.study[d] = (S.study[d] || 0) + min; }
+  save(); renderApp();
+  if (min < 1){ toast('Session under a minute, so nothing was logged'); return; }
+  toast(`${fmtH(min)} logged. This week: ${fmtH(weekMinutes())}`);
+  if (S.joined) pushBoard().then(() => fetchBoard(true)).catch(() => {});
+}
+function logManual(min){ const d = today(); S.study[d] = Math.min(1440, (S.study[d] || 0) + min); save(); renderApp(); toast(`${fmtH(min)} added. This week: ${fmtH(weekMinutes())}`); if (S.joined) pushBoard().then(() => fetchBoard(true)).catch(() => {}); }
+function focusPill(){
+  const t = S.timer; if (!t) return '';
+  return `<div class="focus-pill ${t.running ? 'on' : ''}" role="timer" aria-label="Focus timer">
+    <span class="fp-dot"></span><div class="fp-txt"><b data-timer>${clock(timerMs())}</b><small>${esc(t.label)}</small></div>
+    <button data-act="focus-toggle" aria-label="${t.running ? 'Pause' : 'Resume'}">${ic(t.running ? 'pause' : 'play')}</button>
+    <button data-act="focus-finish" class="fin" aria-label="Finish and log">${ic('check')}</button></div>`;
+}
+const clock = ms => { const s2 = Math.floor(ms / 1000), h = Math.floor(s2 / 3600), m = Math.floor(s2 / 60) % 60, sec = s2 % 60; return (h ? h + ':' + pad(m) : m) + ':' + pad(sec); };
+function gajuSay(t){ const sy = $('#say'); if (sy){ sy.textContent = t; sy.classList.remove('bump'); void sy.offsetWidth; sy.classList.add('bump'); } }
 
 /* ================= planning ================= */
 const examOf = sub => S.exams.find(e => e.id === sub.examId);
@@ -608,7 +774,7 @@ function warnings(){
   for (const e of S.events){ const d = diffDays(today(), e.d); if (d >= 0 && d <= 3) out.push({lvl:'info', t:`${e.t} ${d ? `in ${plural(d, 'day')}` : 'is today'}.`}); }
   return out;
 }
-function streak(){ let d = today(), n = 0; if (!S.log[d]) d = addDays(d, -1); while (S.log[d]) { n++; d = addDays(d, -1); } return n; }
+function streak(){ const on = d => S.log[d] || (S.study && S.study[d]); let d = today(), n = 0; if (!on(d)) d = addDays(d, -1); while (on(d)) { n++; d = addDays(d, -1); } return n; }
 function bumpLevel(sub, c, to){
   const from = c.level; c.level = Math.max(0, Math.min(3, to));
   if (c.level > from){ const t = today(); S.log[t] = (S.log[t] || 0) + (c.level - from); c.at = t; }
@@ -760,27 +926,37 @@ function runIntro(){
 }
 
 /* ---------- auth ---------- */
+const GOOGLE_G = `<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>`;
 function authView(){
+  if (linkSentTo) return `<div class="stage auth"><div class="auth-card">
+      <div class="peek">${gajuSVG({head:true, cls:'gaju-idle', happy:true})}</div>
+      <h1>Check your inbox</h1>
+      <p>I sent a sign-in link to <b>${esc(linkSentTo)}</b>. Open it on this device and you're in. No password needed.</p>
+      <p class="fine">Can't find it? Look in spam or promotions.</p>
+      <button class="btn block" data-act="relink">Use a different email</button>
+    </div></div>`;
   return `<div class="stage auth">
     <form class="auth-card" id="authForm" novalidate>
       <div class="peek">${gajuSVG({head:true, cls:'gaju-idle'})}</div>
-      <h1>Save your plan</h1>
-      <p>Sign in so your dates and progress follow you to any phone or laptop.</p>
-      <button type="button" class="btn block gbtn" data-act="google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>
-      <div class="divider">or use your email</div>
+      <h1>${linkNeedsEmail ? 'One more step' : carryPlan ? 'Sync your plan' : 'Save your plan'}</h1>
+      <p>${linkNeedsEmail ? 'Type the email you asked the link for, to finish signing in.' : 'Sign in so your plan follows you to any phone or laptop, and join the weekly board.'}</p>
+      ${linkNeedsEmail ? '' : `<button type="button" class="btn block gbtn" data-act="google">${GOOGLE_G}Continue with Google</button><div class="divider">or get a link by email</div>`}
       <label class="field"><span class="sr">Email</span><input class="input" id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required></label>
-      <button class="btn primary block">${ic('mail')}Continue with email</button>
-      <p class="fine">Your plan is stored on this device for now. Nothing is shared or sold.</p>
+      <button class="btn primary block">${ic('mail')}${linkNeedsEmail ? 'Finish signing in' : 'Email me a sign-in link'}</button>
+      ${linkNeedsEmail || carryPlan ? '' : '<button type="button" class="btn ghost block" data-act="guest">Try Gaju without an account</button>'}
+      <p class="fine">Signed in, your plan is saved to your account. Without an account it stays on this device.</p>
     </form>
   </div>`;
 }
 function bindAuth(){
-  $('[data-act=google]').onclick = signInGoogle;
-  $('#authForm').onsubmit = e => {
+  $('[data-act=relink]')?.addEventListener('click', () => { linkSentTo = null; route(); });
+  $('[data-act=google]')?.addEventListener('click', signInGoogle);
+  $('[data-act=guest]')?.addEventListener('click', useWithoutAccount);
+  $('#authForm')?.addEventListener('submit', e => {
     e.preventDefault(); const v = $('#email').value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){ toast('That email looks incomplete'); $('#email').focus(); return; }
-    signInEmail(v);
-  };
+    if (linkNeedsEmail) finishEmailLink(v); else sendEmailLink(v);
+  });
 }
 
 /* ---------- setup conversation ---------- */
@@ -875,9 +1051,10 @@ function buildPlan(){
 }
 
 /* ================= main app ================= */
-const TABS = [['home', 'Today', 'home'], ['syllabus', 'Syllabus', 'book'], ['dates', 'Dates', 'cal'], ['me', 'Me', 'user']];
+const TABS = [['home', 'Today', 'home'], ['syllabus', 'Syllabus', 'book'], ['ranks', 'Ranks', 'trophy'], ['dates', 'Dates', 'cal'], ['me', 'Me', 'user']];
 function renderApp(){
-  const v = {home:vHome, syllabus:vSyllabus, dates:vDates, me:vMe}[S.view] || vHome;
+  const v = {home:vHome, syllabus:vSyllabus, ranks:vRanks, dates:vDates, me:vMe}[S.view] || vHome;
+  if (S.view === 'home' || S.view === 'ranks') fetchBoard();
   const nav = TABS.map(([k, l, i]) => `<button data-tab="${k}" ${S.view === k ? 'aria-current="page"' : ''}>${ic(i)}<span>${l}</span></button>`).join('');
   $('#root').innerHTML = `<div class="app">
     <header class="topbar"><div class="logo">${gajuSVG({head:true})}<span>Gaju</span></div><span class="grow"></span><nav class="topnav" aria-label="Main">${nav}</nav><span class="streak-chip ${streak() ? '' : 'off'}" title="Study streak">${ic('flame')}${streak()}</span>
@@ -885,6 +1062,7 @@ function renderApp(){
       <button class="avatar" data-tab="me" aria-label="Your profile">${session.photo ? `<img src="${esc(session.photo)}" alt="">` : esc((S.name || '?')[0].toUpperCase())}</button></header>
     <main class="view">${v()}</main>
   </div>
+  ${focusPill()}
   <nav class="bottomnav" aria-label="Main">${nav}</nav>`;
   bindApp(); tick(); settle();
 }
@@ -915,12 +1093,13 @@ function vHome(){
           <div class="task rev"><span class="lv">${ic('star')}</span><div><div class="s">${esc(it.sub.name)}</div><div class="a">Revision day</div><div class="w">${it.why}</div></div><span></span></div>` : `
           <div class="task" data-s="${it.sub.id}" data-c="${it.ch.id}"><span class="lv l${it.ch.level + 1}">${ic(LEVELS[it.ch.level + 1].icon)}</span>
             <div><div class="s">${esc(it.sub.name)}</div><div class="a">${LEVELS[it.ch.level + 1].act} ${esc(it.ch.name)}</div><div class="w">${it.why}</div></div>
-            <button class="go" data-act="task-done" aria-label="Mark done">${ic('check')}<span>Done</span></button></div>`).join('')
+            <div class="task-btns"><button class="fbtn" data-act="task-focus" aria-label="Start a focus timer for this">${ic('clock')}</button><button class="go" data-act="task-done" aria-label="Mark done">${ic('check')}<span>Done</span></button></div></div>`).join('')
           : `<div class="alert ok">${ic('check')}<span>Every chapter is Exam-ready. Spend today on a full past paper.</span></div>`}</div>
         <p class="fine" style="text-align:left;margin-top:12px">Tapping Done moves that chapter up one level: Basics, then Practised, then Exam-ready. The list refills itself.</p>
       </section>
     </div>
     <div class="stack">
+      ${nudgeCard()}
       <section class="card pad">
         <div class="goal">${ring(o.strength, S.goal.board)}
           <div><h3>Goal: ${S.goal.board}% in boards</h3>
@@ -966,6 +1145,47 @@ function vSyllabus(){
     <p class="fine" style="text-align:left;margin-top:14px">Tick a chapter once you've read it. Tap the bars to say how confident you are. Strength counts every level, so Exam-ready chapters move you furthest toward your goal.</p>
   </section></div>`;
 }
+function nudgeCard(){
+  const mine = weekMinutes(), rows = (LB.rows || []).filter(r => r.user_id !== session.fuid);
+  const top = rows[0];
+  const line = top ? `Someone aiming for <b>${esc(top.goal_label || 'the top')}</b> has studied <b>${fmtH(top.week_minutes)}</b> this week. What about you?`
+    : `Nobody has logged study time this week yet. Start a session and take the top spot.`;
+  return `<section class="card pad nudge">
+    <div class="nudge-top"><span class="nudge-ic">${ic('trophy')}</span><p>${line}</p></div>
+    <div class="nudge-bot"><div><b class="nudge-h">${fmtH(mine)}</b><small>you, this week</small></div>
+      ${S.timer ? `<button class="btn sm" data-tab="ranks">${ic('clock')}Timer running</button>` : `<button class="btn sm primary" data-act="focus-start">${ic('play')}Start studying</button>`}</div>
+  </section>`;
+}
+function vRanks(){
+  const days = weekDays(), mins = days.map(d => S.study[d] || 0), max = Math.max(60, ...mins), mine = weekMinutes(), t = today();
+  const rows = LB.rows || [], filt = S.rankFilter === 'board' ? rows.filter(r => r.board === S.board) : rows;
+  const myIdx = filt.findIndex(r => r.user_id === session.fuid);
+  const boardName = k => k === 'kseab' ? 'PUC' : k === 'cbse' ? 'CBSE' : k === 'isc' ? 'ISC' : '';
+  return `<div class="card-t" style="margin-bottom:14px"><h2 style="font-size:28px">This week</h2><span class="grow"></span><span class="pill">${fmtD(days[0], {day:'numeric', month:'short'})} to ${fmtD(days[6], {day:'numeric', month:'short'})}</span></div>
+  <div class="home-grid">
+    <div class="stack">
+      <section class="week-card">
+        <div class="wk-top"><div><small>You studied</small><b>${fmtH(mine)}</b></div>${gajuSVG({head:true, cls:'gaju-idle', happy:mine > 0})}</div>
+        <div class="wk-bars">${days.map((d, i) => `<div class="wk-col ${d === t ? 'today' : ''}"><i style="height:${Math.max(4, Math.round(mins[i] / max * 100))}%"></i><span>${fmtD(d, {weekday:'narrow'})}</span></div>`).join('')}</div>
+        ${S.timer ? `<div class="wk-run">${ic('clock')}<span>Session running: <b data-timer>${clock(timerMs())}</b></span><button class="btn sm" data-act="focus-finish">Finish</button></div>`
+          : `<button class="btn accent block" data-act="focus-start">${ic('play')}Start a focus session</button>`}
+        <div class="wk-manual"><span>Studied without the timer?</span><button data-act="log" data-m="30">+30 min</button><button data-act="log" data-m="60">+1 h</button></div>
+      </section>
+    </div>
+    <div class="stack">
+      <section class="card pad">
+        <div class="card-t lb-head"><h2>Weekly board</h2><span class="grow"></span><div class="layout-seg" role="group" aria-label="Filter"><button data-rf="all" aria-pressed="${S.rankFilter !== 'board'}">Everyone</button><button data-rf="board" aria-pressed="${S.rankFilter === 'board'}">My board</button></div></div>
+        <p class="fine" style="text-align:left;margin:-4px 0 12px">Students show up by their goal, never their name. Hours reset every Monday.</p>
+        ${LB.rows === null ? '<div class="lb-empty">Loading this week\'s board...</div>' : LB.err && !rows.length ? '<div class="lb-empty">The board could not load. Check your connection.</div>' : filt.length ? `<ol class="lb">${filt.slice(0, 20).map((r, i) => `
+          <li class="${r.user_id === session.fuid ? 'me' : ''}"><span class="rk rk${i + 1}">${i + 1}</span>
+            <div class="grow"><b>${r.user_id === session.fuid ? 'You' : 'Aiming for ' + esc(r.goal_label || 'the top')}</b><small>${boardName(r.board)}${r.streak ? ` · ${r.streak}-day streak` : ''}</small></div>
+            <span class="lb-h">${fmtH(r.week_minutes)}</span></li>`).join('')}</ol>` : '<div class="lb-empty">No one on the board yet this week. Log some time and claim number one.</div>'}
+        ${S.joined ? `<div class="row" style="margin-top:8px"><div class="grow"><b>You're on the board</b><small>Showing as "Aiming for ${esc(goalLabel())}"${myIdx >= 0 ? ` · rank ${myIdx + 1}` : ''}</small></div><button class="btn sm" data-act="leave-board">Leave</button></div>`
+          : `<div class="join"><p>Join to see where you stand. Only your goal, board and hours are shown.</p><button class="btn primary block" data-act="${session.fuid ? 'join-board' : 'upgrade'}">${session.fuid ? 'Join the weekly board' : 'Sign in to join'}</button></div>`}
+      </section>
+    </div>
+  </div>`;
+}
 function vDates(){
   const t = today();
   const items = [...S.exams.map(e => ({x:'exam', d:e.date, e})), ...S.events.map(e => ({x:'ev', d:e.d, e}))].sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0);
@@ -989,7 +1209,8 @@ function vDates(){
 function vMe(){
   return `<div class="card-t" style="margin-bottom:16px"><h2 style="font-size:28px">You</h2></div>
   <div class="stack">
-    <section class="card pad"><div class="row" style="border:0;padding-top:0"><span class="avatar" style="width:56px;height:56px;font-size:22px">${session.photo ? `<img src="${esc(session.photo)}" alt="">` : esc((S.name || '?')[0].toUpperCase())}</span><div class="grow"><b style="font-size:19px">${esc(S.name)}</b><small>${esc(session.email || '')} · ${session.provider === 'google' ? 'Google' : 'Email'}</small></div></div></section>
+    <section class="card pad"><div class="row" style="border:0;padding-top:0"><span class="avatar" style="width:56px;height:56px;font-size:22px">${session.photo ? `<img src="${esc(session.photo)}" alt="">` : esc((S.name || '?')[0].toUpperCase())}</span><div class="grow"><b style="font-size:19px">${esc(S.name)}</b><small>${session.fuid ? `${esc(session.email || '')} · ${session.provider === 'google' ? 'Google' : 'Email link'}` : 'Not signed in'}</small></div></div>
+      <div class="row"><div class="grow"><b>${session.fuid ? (syncState === 'off' ? 'Sync paused' : 'Synced to your account') : 'Saved on this device only'}</b><small>${session.fuid ? (syncState === 'off' ? 'Changes are safe here and will sync when the connection is back' : 'Open Gaju on any device and sign in to see the same plan') : 'Sign in to keep your plan safe and join the weekly board'}</small></div>${session.fuid ? `<span class="pill ${syncState === 'off' ? 'warn' : 'ok'}">${ic('sync')}${syncState === 'off' ? 'Paused' : 'On'}</span>` : '<button class="btn sm primary" data-act="upgrade">Sign in</button>'}</div></section>
     <section class="card pad">
       <div class="card-t"><h2>Goals</h2></div>
       <div class="row"><div class="grow"><b>Board target</b><small>What you're aiming for overall</small></div><button class="btn sm" data-act="edit-goal">${S.goal.board}%</button></div>
@@ -1165,6 +1386,23 @@ function bindApp(){
   $('[data-act=redo]')?.addEventListener('click', () => sheet(`<h3>Change board or subjects?</h3><p class="sub">This rebuilds your plan. Chapter progress for the old subjects will be cleared.</p><div class="stack"><button class="btn accent block" id="yes">Rebuild my plan</button><button class="btn ghost block" id="no">Keep my plan</button></div>`,
     el => { el.querySelector('#no').onclick = () => closeSheet(); el.querySelector('#yes').onclick = () => { closeSheet(true); S.setup = false; setupStep = 1; save(); route(); }; }));
   $('[data-act=signout]')?.addEventListener('click', signOut);
+  document.querySelectorAll('[data-act=upgrade]').forEach(b => b.onclick = upgradeAccount);
+  document.querySelectorAll('[data-act=focus-start]').forEach(b => b.onclick = () => startFocus('Focus session'));
+  document.querySelectorAll('[data-act=focus-toggle]').forEach(b => b.onclick = toggleFocus);
+  document.querySelectorAll('[data-act=focus-finish]').forEach(b => b.onclick = finishFocus);
+  document.querySelectorAll('[data-act=task-focus]').forEach(b => b.onclick = () => { const row = b.closest('.task'), sb2 = S.subjects.find(x => x.id === row.dataset.s), c = sb2.chapters.find(x => x.id === row.dataset.c); startFocus(`${sb2.name}: ${c.name}`, sb2.id, c.id); });
+  document.querySelectorAll('[data-act=log]').forEach(b => b.onclick = () => logManual(+b.dataset.m));
+  document.querySelectorAll('[data-rf]').forEach(b => b.onclick = () => { S.rankFilter = b.dataset.rf; save(); renderApp(); });
+  $('[data-act=join-board]')?.addEventListener('click', async () => {
+    S.joined = true; save();
+    try { await pushBoard(); await fetchBoard(true); toast(`You're on the board as "Aiming for ${goalLabel()}"`); }
+    catch(e){ S.joined = false; save(); renderApp(); toast('Could not join the board right now. Try again in a minute.'); }
+  });
+  $('[data-act=leave-board]')?.addEventListener('click', async () => {
+    S.joined = false; save();
+    try { const c = await loadSupabase(); await c.from('leaderboard').delete().eq('user_id', session.fuid); } catch(e){}
+    fetchBoard(true); renderApp(); toast('You left the board');
+  });
   $('[data-act=cycle-layout]')?.addEventListener('click', () => { const i = LAYOUTS.findIndex(l => l[0] === layoutMode()); setLayout(LAYOUTS[(i + 1) % LAYOUTS.length][0]); });
   document.querySelectorAll('[data-layout]').forEach(b => b.onclick = () => setLayout(b.dataset.layout));
 }
@@ -1188,13 +1426,25 @@ function toast(msg){
   $('#toasts').appendChild(el); setTimeout(() => el.remove(), 3200);
 }
 function tick(){
+  if (S?.timer) document.querySelectorAll('[data-timer]').forEach(el => { el.textContent = clock(timerMs()); });
   const h = document.querySelector('[data-hero]');
   if (h){ const p = parts(+h.dataset.hero - Date.now()); for (const k of ['d', 'h', 'm', 's']){ const el = h.querySelector(`[data-p="${k}"]`); const v = k === 'd' ? String(p.d) : pad(p[k]); if (el.textContent !== v){ el.textContent = v; if (!reduced){ el.classList.remove('flip'); void el.offsetWidth; el.classList.add('flip'); } } } }
   document.querySelectorAll('[data-cd]').forEach(el => { const e = S?.exams.find(x => x.id === el.dataset.cd); if (e){ const v = cdShort(e); if (el.textContent !== v) el.textContent = v; } });
 }
 setInterval(tick, 1000);
 
-route();
+(async () => {
+  route();
+  try {
+    if (/[?&](oobCode|apiKey)=/.test(location.search)){
+      const auth = await loadFirebase();
+      if (auth.isSignInWithEmailLink(location.href)){
+        const email = localStorage.getItem(LINK_KEY);
+        if (email) await finishEmailLink(email); else { linkNeedsEmail = true; route(); }
+      }
+    } else if (session?.fuid){ pullPlan(); }
+  } catch(e){}
+})();
 </script>
 </body>
 </html>

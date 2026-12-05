@@ -62,11 +62,13 @@ Built for **NYPO 2026 · Senior Track · Board Examination Countdown**
 | ☀️ | **Today** | A daily plan sized to the hours you said you can study. The most urgent subject comes first, overdue chapters jump the queue, and the day before a paper becomes revision day. Tap **Done** and the chapter levels up. |
 | 🎯 | **Goals** | Your target board percentage, dream college and the percentage it needs, with a ring that tracks your exam strength against it. |
 | ⚠️ | **Smart warnings** | Back-to-back papers, papers on the same day, subjects falling behind, and dates in the next three days. |
+| ⏱️ | **Focus timer** | Start a timer from any task. It keeps counting across tabs and refreshes, and logs your study minutes. |
+| 🏆 | **Weekly board** | *"Someone aiming for BITS Pilani has studied 48 h this week. What about you?"* Students join if they want to, and show up only by their goal, never their name. Hours reset every Monday. |
 | 🔥 | **Streaks** | A daily study streak in the top bar, and exam strength for every subject. |
 | 🔔 | **Reminders** | The evening before each paper, two hours before it, on important dates, and a daily nudge at a time you pick. |
 | 📆 | **Calendar export** | Add every paper and date to Google Calendar, Apple Calendar or Outlook (.ics) with alerts built in. |
 | 📱 | **Phone or desktop** | Picks the right layout for your screen, with a switch to force phone or desktop view. |
-| 🔐 | **Sign in** | Continue with Google, or with your email. |
+| 🔐 | **Sign in and sync** | Continue with Google or a sign-in link by email, and your plan follows you to any device. Or try it without an account. |
 
 Your plan is saved in the browser, so it's still there after a refresh.
 
@@ -109,15 +111,16 @@ python -m http.server 8000
 
 ## Coming next
 
-- [ ] Progress synced across devices
-- [ ] Leaderboards and study groups
+- [x] Progress synced across devices
+- [x] A weekly study-hours board
+- [ ] Study groups with friends
 - [ ] Entrance exams (JEE, NEET, CUET, KCET, COMEDK) alongside boards
 - [ ] A weekly email digest of upcoming dates
-- [ ] A focus timer and links to trusted prep resources
+- [ ] Links to trusted prep resources
 
 <div align="center">
 <br>
 <img src="assets/gaju-head.svg" alt="" width="70">
 <br>
-<sub>Made with plain HTML, CSS and JavaScript · Nunito typeface · Gaju drawn in SVG</sub>
+<sub>Plain HTML, CSS and JavaScript · Firebase sign-in · Supabase for sync and the weekly board · Gaju drawn in SVG</sub>
 </div>
