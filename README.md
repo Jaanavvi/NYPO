@@ -1,78 +1,123 @@
-# Gaju · Board exam buddy
+<div align="center">
 
-Gaju is a plush elephant who remembers every board exam date, admit card and chapter for you, and tells you what to study today.
+<img src="assets/gaju.svg" alt="Gaju, a plush baby elephant holding a pencil" width="180">
 
-**Live:** https://jaanavvi.github.io/NYPO/
+# Gaju
 
-Built for the NYPO 2026 Senior Track problem *Board Examination Countdown* (Grades 11–12).
+### Your board exam buddy
+
+Gaju is a plush elephant who remembers every board exam date, admit card and chapter,<br>and tells you exactly what to study today.
+
+<a href="https://jaanavvi.github.io/NYPO/"><img src="https://img.shields.io/badge/Open%20Gaju-live%20app-2C5877?style=for-the-badge&labelColor=1D2530" alt="Open Gaju"></a>
+
+<img src="https://img.shields.io/badge/Karnataka%20PUC-2027-46A05A?style=flat-square" alt="Karnataka PUC 2027">
+<img src="https://img.shields.io/badge/CBSE-Class%2012-2C5877?style=flat-square" alt="CBSE Class 12">
+<img src="https://img.shields.io/badge/ISC-Class%2012-2C5877?style=flat-square" alt="ISC Class 12">
+<img src="https://img.shields.io/badge/works%20on-phone%20%26%20desktop-F0B43C?style=flat-square" alt="Works on phone and desktop">
+<img src="https://img.shields.io/badge/HTML%20%C2%B7%20CSS%20%C2%B7%20JS-one%20file-1D2530?style=flat-square" alt="One HTML file">
+
+Built for **NYPO 2026 · Senior Track · Board Examination Countdown**
+
+</div>
 
 ---
 
-## Why an elephant?
+<table>
+<tr>
+<td width="120" align="center"><img src="assets/gaju-happy.svg" alt="Gaju smiling" width="100"></td>
+<td>
 
-Elephants never forget. Gaju's whole job is to remember the dates, the chapters and your goal, so a stressed Class 12 student only has to show up and study. He greets you when you arrive, sets up your plan through a short chat, and checks in with a tip that fits your day: a paper tomorrow, chapters that slipped, or a streak worth keeping.
+**Why an elephant?** Elephants never forget. Gaju remembers the dates, the chapters and your goal, so a stressed Class 12 student only has to show up and study. He says hello when you arrive, sets up your plan through a short chat, and checks in with a line that fits your day: a paper tomorrow, a chapter that slipped, or a streak worth keeping.
 
-## What it does
+</td>
+</tr>
+</table>
 
-| | |
-|---|---|
-| **Board presets** | Karnataka State Board (2nd PUC), CBSE Class 12 and CISCE ISC Class 12, with the 2027 subject-wise timetables, exam times and chapter lists already loaded. |
-| **Live countdowns** | Days, hours, minutes and seconds to your next paper, plus a running countdown for every other paper. |
-| **Important dates** | Practicals, pre-boards, admit card release, results and Exam 2, on one timeline. Add or edit any date. |
-| **Your own exams** | Add any paper with a subject, date and time. Type a common subject and its chapter list fills itself in. |
-| **Syllabus with confidence levels** | Tick a chapter once you've read it, then rate it: Basics, Practised or Exam-ready. Every chapter gets a target date, spread out before the exam with a revision buffer. |
-| **Today** | A rule-based plan for the day. Subjects with the least time and the most work left come first, overdue chapters jump the queue, and the day before a paper becomes a revision day. Tapping Done moves the chapter up one level, and the list refills. |
-| **Goals** | Your target board percentage, dream college and the percentage it asks for. A ring compares your exam strength to the target. |
-| **Smart warnings** | Back-to-back papers, papers on the same day, subjects behind their target dates, and dates coming up in the next three days. |
-| **Streaks and strength** | A daily study streak, and an exam-strength score per subject that counts every confidence level. |
-| **Reminders** | The evening before each paper, two hours before it, on important dates, and a daily plan nudge at a time you choose. |
-| **Calendar export** | One tap to add every paper and date to Google Calendar, Apple Calendar or Outlook (.ics), with alerts built in. |
-| **Phone or desktop** | Auto-detects your screen. A switch lets you force the phone layout or the wide desktop layout on any device. |
+## A quick look
 
-Everything is saved in the browser, so your plan is still there after a refresh.
+<table>
+<tr>
+<td align="center"><img src="assets/phone-1-hello.png" width="230" alt="Gaju says hello"><br><sub><b>Gaju says hello</b></sub></td>
+<td align="center"><img src="assets/phone-2-goal.png" width="230" alt="Setting a board goal"><br><sub><b>Set your goal</b></sub></td>
+<td align="center"><img src="assets/phone-3-today.png" width="230" alt="Today's plan with countdown"><br><sub><b>Countdown and today's plan</b></sub></td>
+</tr>
+<tr>
+<td align="center"><img src="assets/phone-4-syllabus.png" width="230" alt="Syllabus with progress"><br><sub><b>Syllabus and strength</b></sub></td>
+<td align="center"><img src="assets/phone-5-confidence.png" width="230" alt="Confidence levels"><br><sub><b>How confident are you?</b></sub></td>
+<td align="center"><img src="assets/phone-6-dates.png" width="230" alt="Every important date"><br><sub><b>Every important date</b></sub></td>
+</tr>
+</table>
+
+<p align="center"><img src="assets/desktop-today.png" width="860" alt="Gaju on a laptop"><br><sub><b>On a laptop, the same plan spreads into two columns</b></sub></p>
+
+## What Gaju does
+
+| | Feature | What you get |
+|:-:|---|---|
+| 🗓️ | **Board presets** | Karnataka State Board (2nd PUC), CBSE Class 12 and ISC Class 12, with the 2027 timetables, paper times and chapter lists already loaded. |
+| ⏳ | **Live countdowns** | Days, hours, minutes and seconds to your next paper, plus a running clock for every other paper. |
+| 📌 | **Important dates** | Practicals, pre-boards, admit cards, results and Exam 2 on one timeline. Add or edit anything. |
+| ✏️ | **Your own exams** | Add any paper with a subject, date and time. Type a common subject and its chapter list fills itself in. |
+| 📚 | **Syllabus with confidence levels** | Tick a chapter once you've read it, then rate it: **Basics**, **Practised** or **Exam-ready**. Every chapter gets a target date. |
+| ☀️ | **Today** | A daily plan sized to the hours you said you can study. The most urgent subject comes first, overdue chapters jump the queue, and the day before a paper becomes revision day. Tap **Done** and the chapter levels up. |
+| 🎯 | **Goals** | Your target board percentage, dream college and the percentage it needs, with a ring that tracks your exam strength against it. |
+| ⚠️ | **Smart warnings** | Back-to-back papers, papers on the same day, subjects falling behind, and dates in the next three days. |
+| 🔥 | **Streaks** | A daily study streak in the top bar, and exam strength for every subject. |
+| 🔔 | **Reminders** | The evening before each paper, two hours before it, on important dates, and a daily nudge at a time you pick. |
+| 📆 | **Calendar export** | Add every paper and date to Google Calendar, Apple Calendar or Outlook (.ics) with alerts built in. |
+| 📱 | **Phone or desktop** | Picks the right layout for your screen, with a switch to force phone or desktop view. |
+| 🔐 | **Sign in** | Continue with Google, or with your email. |
+
+Your plan is saved in the browser, so it's still there after a refresh.
 
 ## How the plan works
 
-1. Each chapter has a level from 0 (not started) to 3 (exam-ready).
-2. Chapters that aren't started get target dates spread evenly from today to five days before the paper.
-3. Each day has study blocks of about 90 minutes, sized from the hours you set.
-4. Blocks go to the subject with the highest load: remaining levels ÷ days left, plus weight for overdue chapters and papers within two weeks.
-5. Each task asks for the next step on that chapter: read it, solve questions on it, or do timed past-paper questions.
+<table>
+<tr><td>
 
-Exam strength is the share of all possible levels you've reached, so moving a chapter to Exam-ready counts more than just reading it.
+1. Every chapter has a level: **0** not started, **1** Basics, **2** Practised, **3** Exam-ready.
+2. Chapters you haven't started get target dates, spread from today to five days before the paper.
+3. Your study hours become blocks of about 90 minutes.
+4. Each block goes to the subject with the most work per day left, with extra weight for overdue chapters and papers within two weeks.
+5. Each task asks for the next step on its chapter: read it, solve questions on it, or do timed past-paper questions.
+
+**Exam strength** is the share of all levels you've reached across your syllabus, so moving a chapter to Exam-ready counts more than just reading it.
+
+</td></tr>
+</table>
 
 ## Exam dates
 
-Board dates come from the official 2027 timetables published by KSEAB, CBSE and CISCE between October and November 2026. Dates that boards or schools haven't confirmed yet (admit cards, results, practicals at some schools) are marked as expected, and every date can be edited in the app. Always confirm against your board's official notice.
+Board dates come from the official 2027 timetables published by **KSEAB**, **CBSE** and **CISCE** in October and November 2026. Dates not yet confirmed by the board or your school (admit cards, results, some practicals) are marked *expected*, and every date can be edited in the app. Always check your board's official notice.
 
-## Run it locally
+## Run it yourself
 
-It is a single HTML file with no build step.
+No build step, no install: it's a single HTML file.
 
 ```bash
 git clone https://github.com/Jaanavvi/NYPO.git
 cd NYPO
 python -m http.server 8000
-# open http://localhost:8000
+# then open http://localhost:8000
 ```
-
-Opening `index.html` directly in a browser also works.
-
-## Files
 
 | File | What it is |
 |---|---|
-| `index.html` | Gaju: the main app. |
-| `classic.html` | The first version, a dashboard-style countdown planner that also covers entrance exams. |
-
-## Built with
-
-Plain HTML, CSS and JavaScript, the Nunito typeface and a hand-drawn SVG mascot. There are no frameworks and no trackers.
+| `index.html` | Gaju, the main app |
+| `classic.html` | The first version: a dashboard-style countdown that also covers entrance exams |
+| `assets/` | Gaju artwork and screenshots |
 
 ## Coming next
 
-- Google sign-in, with progress synced across devices
-- Leaderboards and study groups
-- Entrance exams (JEE, NEET, CUET, KCET, COMEDK and more) alongside boards
-- A weekly email digest of upcoming dates
-- A built-in focus timer and links to trusted prep resources
+- [ ] Progress synced across devices
+- [ ] Leaderboards and study groups
+- [ ] Entrance exams (JEE, NEET, CUET, KCET, COMEDK) alongside boards
+- [ ] A weekly email digest of upcoming dates
+- [ ] A focus timer and links to trusted prep resources
+
+<div align="center">
+<br>
+<img src="assets/gaju-head.svg" alt="" width="70">
+<br>
+<sub>Made with plain HTML, CSS and JavaScript · Nunito typeface · Gaju drawn in SVG</sub>
+</div>

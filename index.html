@@ -407,9 +407,16 @@ html.narrow .home-grid{grid-template-columns:1fr}
 <script>
 'use strict';
 /* ================= Config =================
-   Google sign-in turns on when a Firebase web config is pasted below
-   (Firebase console > Project settings > Your apps > Web app). */
-const FIREBASE_CONFIG = null;
+   Firebase web config for Google sign-in. This config is public by design;
+   access is limited by the authorised domains set in the Firebase console. */
+const FIREBASE_CONFIG = {
+  apiKey: 'AIzaSyCX7xFqr7xuulY1Se9NGV81gUTPVJABNBw',
+  authDomain: 'gaju-app.firebaseapp.com',
+  projectId: 'gaju-app',
+  storageBucket: 'gaju-app.firebasestorage.app',
+  messagingSenderId: '629860462743',
+  appId: '1:629860462743:web:033de2d847fecd35cc39d2'
+};
 
 /* ================= Gaju, the mascot ================= */
 function gajuSVG(opts = {}){
@@ -566,7 +573,7 @@ function overall(){
   return {strength:Math.round(all.reduce((a, c) => a + c.level, 0) / (3 * all.length) * 100), covered:Math.round(all.filter(c => c.level).length / all.length * 100), total:all.length};
 }
 function todayPlan(){
-  const t = today(), slots = Math.min(6, Math.max(2, Math.round(S.hours / 1.5)));
+  const t = today(), slots = blocksFor(S.hours);
   const items = [], pool = [];
   for (const sub of S.subjects){
     const st = stats(sub); if (!st.ex || st.daysLeft < 0) continue;
@@ -607,6 +614,20 @@ function bumpLevel(sub, c, to){
   if (c.level > from){ const t = today(); S.log[t] = (S.log[t] || 0) + (c.level - from); c.at = t; }
   if (c.level === 0) spread(sub);
   save();
+}
+
+const blocksFor = h => Math.min(8, Math.max(1, Math.round(h / 1.5)));
+const hoursLine = h => h <= 2 ? `${h} hours is fine on busy school days. I'll give you ${plural(blocksFor(h), 'focused task')}, the most urgent first.`
+  : h <= 5 ? `${h} hours a day is a steady pace. That's ${blocksFor(h)} study blocks of about 90 minutes.`
+  : h <= 8 ? `${h} hours. Serious mode. ${blocksFor(h)} blocks a day, and I'll mix subjects so it never gets boring.`
+  : `${h} hours is a lot. I'll plan ${blocksFor(h)} blocks, but take breaks. Tired brains forget faster.`;
+const hoursBody = h => `<div class="big-num" id="hNum">${h}<small> h</small></div>
+  <input type="range" id="hRange" min="1" max="12" step="0.5" value="${h}" aria-label="Study hours a day" style="--p:${((h - 1) / 11 * 100).toFixed(1)}%">
+  <div class="scale"><span>1 h</span><span>6 h</span><span>12 h</span></div>
+  <p class="fine" id="hNote" style="text-align:left">About ${plural(blocksFor(h), 'study block')} a day. You can change this any time from the Me tab.</p>`;
+function bindHours(onChange){
+  const r = $('#hRange'), n = $('#hNum'), note = $('#hNote');
+  r.oninput = () => { const h = +r.value; S.hours = h; n.innerHTML = `${h}<small> h</small>`; r.style.setProperty('--p', ((h - 1) / 11 * 100).toFixed(1) + '%'); note.textContent = `About ${plural(blocksFor(h), 'study block')} a day. You can change this any time from the Me tab.`; onChange && onChange(h); };
 }
 
 /* ================= exams, calendar and reminders ================= */
@@ -764,7 +785,7 @@ function bindAuth(){
 
 /* ---------- setup conversation ---------- */
 let setupStep = 0;
-const SETUP = ['name', 'board', 'subjects', 'goal', 'college', 'done'];
+const SETUP = ['name', 'board', 'subjects', 'hours', 'goal', 'college', 'done'];
 function setupView(){
   const k = SETUP[setupStep];
   const prog = Math.round(setupStep / (SETUP.length - 1) * 100);
@@ -783,6 +804,9 @@ function setupView(){
     line = 'Which papers are you writing? I already know their dates.';
     body = `<div class="opts">${B.subjects.map(([key, name, date, time], i) => `<button class="opt" data-sub="${i}" aria-pressed="${S.picks.includes(i)}"><span class="badge">${new Date(Date.parse(date)).getUTCDate()}<br>${fmtD(date, {month:'short'})}</span><span><b>${esc(name)}</b><small>${fmtD(date, {weekday:'long'})} · ${fmtT(time || B.time)} · ${SYL[key].length} chapters</small></span><span class="tick">${ic('check')}</span></button>`).join('')}</div>`;
     ok = S.picks.length > 0; next = ok ? `Add ${plural(S.picks.length, 'subject')}` : 'Pick at least one';
+  } else if (k === 'hours'){
+    line = `How many hours can you study on a normal school day? Be honest, I plan around real life. ${hoursLine(S.hours)}`;
+    body = hoursBody(S.hours);
   } else if (k === 'goal'){
     const g = S.goal.board;
     line = goalLine(g);
@@ -818,6 +842,7 @@ function bindSetup(){
   if (k === 'name'){ const i = $('#nm'); i.focus(); i.oninput = () => { S.name = i.value; nextBtn.disabled = !i.value.trim(); }; i.onkeydown = e => { if (e.key === 'Enter' && i.value.trim()) nextBtn.click(); }; }
   document.querySelectorAll('[data-board]').forEach(b => b.onclick = () => { if (S.board !== b.dataset.board){ S.board = b.dataset.board; S.picks = BOARDS[S.board].subjects.map((s, i) => BOARDS[S.board].picks.includes(s[0]) ? i : -1).filter(i => i >= 0); } rerender(); });
   document.querySelectorAll('[data-sub]').forEach(b => b.onclick = () => { const i = +b.dataset.sub; S.picks = S.picks.includes(i) ? S.picks.filter(x => x !== i) : [...S.picks, i]; const y = scrollY; rerender(); scrollTo(0, y); });
+  if (k === 'hours') bindHours(h => { $('#say').textContent = hoursLine(h); $('#gajuBox .gaju').classList.toggle('is-happy', h >= 3 && h <= 8); });
   if (k === 'goal'){
     const r = $('#gRange'), n = $('#gNum'), say = $('#say');
     r.oninput = () => { S.goal.board = +r.value; n.innerHTML = `${r.value}<small>%</small>`; r.style.setProperty('--p', (r.value - 50) * 2 + '%'); say.textContent = goalLine(+r.value); const g = $('#gajuBox .gaju'); g.classList.toggle('is-happy', r.value >= 90); };
@@ -974,7 +999,7 @@ function vMe(){
       <div class="card-t"><h2>Plan settings</h2></div>
       <div class="row"><div class="grow"><b>Board</b><small>${BOARDS[S.board]?.full || ''}</small></div><button class="btn sm" data-act="redo">Change</button></div>
       <div class="row"><div class="grow"><b>Layout</b><small>Auto follows your screen size</small></div><div class="layout-seg" role="group" aria-label="Layout">${LAYOUTS.map(([k, l, i]) => `<button data-layout="${k}" aria-pressed="${layoutMode() === k}">${ic(i)}${l}</button>`).join('')}</div></div>
-      <div class="row"><div class="grow"><b>Study hours a day</b><small>Sets how many tasks appear in Today</small></div><button class="btn sm" data-act="hours">${S.hours} h</button></div>
+      <div class="row"><div class="grow"><b>Study hours a day</b><small>${plural(blocksFor(S.hours), 'task')} a day in Today</small></div><button class="btn sm" data-act="hours">${S.hours} h</button></div>
     </section>
     <section class="card pad">
       <div class="card-t"><h2>Reminders and calendar</h2></div>
@@ -1133,7 +1158,10 @@ function bindApp(){
   });
   $('[data-act=remind-time]')?.addEventListener('change', e => { S.remind.time = e.target.value || '07:00'; save(); toast(`Daily nudge at ${fmtT(S.remind.time)}`); });
   document.querySelectorAll('[data-act=edit-goal]').forEach(b => b.onclick = goalSheet);
-  $('[data-act=hours]')?.addEventListener('click', () => { const opts = [2, 3, 4, 5, 6, 8, 10]; S.hours = opts[(opts.indexOf(S.hours) + 1) % opts.length]; save(); renderApp(); });
+  $('[data-act=hours]')?.addEventListener('click', () => sheet(`<h3>Study hours a day</h3><p class="sub" id="hSay">${hoursLine(S.hours)}</p>${hoursBody(S.hours)}<button class="btn accent block" id="hSave" style="margin-top:14px">Save</button>`,
+    el => { const before = S.hours; bindHours(h => { el.querySelector('#hSay').textContent = hoursLine(h); });
+      el.querySelector('#hSave').onclick = () => { save(); closeSheet(); renderApp(); toast(`Today's plan now has ${plural(blocksFor(S.hours), 'task')}`); };
+      el.parentNode.querySelector('.scrim').addEventListener('click', () => { if (!el.dataset.saved) { S.hours = before; } }, {once:true}); }));
   $('[data-act=redo]')?.addEventListener('click', () => sheet(`<h3>Change board or subjects?</h3><p class="sub">This rebuilds your plan. Chapter progress for the old subjects will be cleared.</p><div class="stack"><button class="btn accent block" id="yes">Rebuild my plan</button><button class="btn ghost block" id="no">Keep my plan</button></div>`,
     el => { el.querySelector('#no').onclick = () => closeSheet(); el.querySelector('#yes').onclick = () => { closeSheet(true); S.setup = false; setupStep = 1; save(); route(); }; }));
   $('[data-act=signout]')?.addEventListener('click', signOut);
